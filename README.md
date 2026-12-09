@@ -1,6 +1,6 @@
 # Sistema de Monitoreo y Control IoT para Hidroponía
 
-**[Abrir demo del dashboard](https://sdk334.github.io/portfolio-demos/try/hidroponia/)**
+**[Demo de HidroSync y HydroBot](https://sdk334.github.io/portfolio-demos/try/hidrosync/)** · **[Demo del panel de sensores](https://sdk334.github.io/portfolio-demos/try/hidroponia/)**
 
 El panel React genera lecturas de temperatura, humedad y nivel de agua. Prueba **Encender** y **Apagar** para cambiar el estado de la bomba simulada y observa cómo se actualizan las gráficas.
 
@@ -77,6 +77,8 @@ El sistema utiliza una estructura jerárquica de 5 niveles con niveles de QoS as
 ```
 
 ## 6. Chat de IA — HydroBot
+
+En la demo web de la app puedes preguntar por el tanque, la temperatura o la bomba y cambiar entre dos escenarios. Las respuestas de ejemplo se ajustan a las lecturas simuladas. La app Android usa Cohere para generar las respuestas.
 
 HydroBot es el asistente virtual integrado en la app Android. Usa la **API de Cohere (modelo command-r)** con un sistema de RAG contextual ligero: antes de cada consulta inyecta el estado actual de los sensores (temperatura, humedad, nivel de agua, estado de bomba) leído desde Firebase, permitiendo respuestas específicas al huerto del usuario.
 
