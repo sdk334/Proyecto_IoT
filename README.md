@@ -1,10 +1,22 @@
 # Sistema de Monitoreo y Control IoT para Hidroponía
 
+**[Abrir demo del dashboard](https://sdk334.github.io/portfolio-demos/try/hidroponia/)**
+
+El panel React genera lecturas de temperatura, humedad y nivel de agua. Prueba **Encender** y **Apagar** para cambiar el estado de la bomba simulada y observa cómo se actualizan las gráficas.
+
+```bash
+cd dashboard
+npm ci
+npm run dev:demo
+```
+
+`npm run build:demo` genera una versión estática con rutas relativas en `dashboard/dist/`. Para trabajar con el sistema real, configura Firebase y ejecuta `npm run dev`.
+
 ## 1. Descripción del Proyecto
 
 Este proyecto implementa una arquitectura IoT para el monitoreo y control automatizado de un sistema hidropónico. Combina la eficiencia y ligereza del protocolo MQTT en la capa Edge con la sincronización en tiempo real de Firebase en la capa Cloud. Permite la lectura de sensores y el accionamiento de bombas de agua tanto desde una interfaz web como desde una aplicación móvil nativa (Android). Además, incorpora un **chat de IA (HydroBot)** que asiste al usuario resolviendo dudas sobre el funcionamiento del sistema y el cuidado del cultivo hidropónico.
 
-![torre de hidroponia](/imagenes/torre_hidroponia.jpg)
+
 
 ## 2. Arquitectura del Sistema
 
@@ -113,7 +125,7 @@ python bridge.py
 
 **3. Dashboard Web**
 ```bash
-cd hidroponia-dashboard
+cd dashboard
 npm install
 npm run dev
 # Disponible en http://localhost:5173
@@ -121,7 +133,7 @@ npm run dev
 
 **4. Firmware ESP32**
 - Abrir `proyecto_iot/esp32/hidroponia/hidroponia.ino` en Arduino IDE.
-- Verificar que `MQTT_BROKER` tenga la IP local del PC (ejecutar `ipconfig` para confirmarla).
+- Copiar `secrets.example.h` como `secrets.h` en la carpeta del sketch. Completar la configuración Wi-Fi y usar la IP local del equipo que aloja Mosquitto como `MQTT_BROKER`.
 - Seleccionar placa **ESP32 Dev Module** y el puerto COM correspondiente.
 - Subir con **Ctrl+U** y monitorear en Serial Monitor a 115200 baudios.
 

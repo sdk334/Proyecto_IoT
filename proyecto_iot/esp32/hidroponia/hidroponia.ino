@@ -18,13 +18,11 @@
 
 #include <WiFi.h>
 #include <PubSubClient.h>
+#include "secrets.h"
 
 // ── WiFi ──────────────────────────────────────────────────────
-const char* WIFI_SSID     = "PIXEL";
-const char* WIFI_PASSWORD = "123456789";
 
 // ── MQTT Broker (IP local de tu PC) ──────────────────────────
-const char* MQTT_BROKER    = "10.150.131.146";    // IP del PC (Wi-Fi hotspot PIXEL)
 const int   MQTT_PORT      = 1883;
 const char* MQTT_CLIENT_ID = "esp32_hidroponia";
 
