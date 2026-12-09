@@ -10,7 +10,7 @@ npm ci
 npm run dev:demo
 ```
 
-`npm run build:demo` genera una versión estática con rutas relativas en `dashboard/dist/`. Para trabajar con el sistema real, configura Firebase y ejecuta `npm run dev`.
+`npm run build:demo` genera una versión estática con rutas relativas en `dashboard/dist/`. Para conectar Firebase, copia `dashboard/.env.example` como `dashboard/.env.local`, completa los valores de la aplicación web y ejecuta `npm run dev` desde `dashboard/`.
 
 ## 1. Descripción del Proyecto
 
@@ -110,13 +110,15 @@ Levanta en secuencia: Mosquitto (Docker) → Bridge Python → Dashboard React.
 
 ### Opción B — Manual paso a paso
 
+Inicia cada bloque en una terminal abierta desde la raíz del repositorio.
+
 **1. Broker Mosquitto**
 ```bash
-cd proyecto_iot
-docker compose up -d
+docker compose -f proyecto_iot/docker-compose.yml up -d
 ```
 
 **2. Bridge MQTT ↔ Firebase**
+Antes de arrancarlo, configura el entorno según la [guía del bridge](proyecto_iot/bridge/README.md).
 ```bash
 cd proyecto_iot/bridge
 pip install -r requirements.txt
@@ -126,7 +128,7 @@ python bridge.py
 **3. Dashboard Web**
 ```bash
 cd dashboard
-npm install
+npm ci
 npm run dev
 # Disponible en http://localhost:5173
 ```

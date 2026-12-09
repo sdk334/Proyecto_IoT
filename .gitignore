@@ -24,3 +24,8 @@ TestResults.xml
 node_modules/
 dist/
 proyecto_iot/esp32/hidroponia/secrets.h
+
+.env
+.env.local
+.env.*.local
+firebase-credentials.json

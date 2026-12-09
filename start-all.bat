@@ -6,7 +6,7 @@ echo ========================================
 set "BASE=C:\Users\sdk\Pictures\iot"
 set "PROYECTO=%BASE%\proyecto_iot"
 set "BRIDGE=%PROYECTO%\bridge"
-set "DASHBOARD=%BASE%\hidroponia-dashboard"
+set "DASHBOARD=%BASE%\dashboard"
 
 echo.
 echo [1/3] Levantando Mosquitto (Docker)...

@@ -19,13 +19,13 @@ Puente Python que suscribe tópicos MQTT del broker Mosquitto y sincroniza los d
 
 3. **Descarga las credenciales Firebase:**  
    Firebase Console → Configuración del proyecto → Cuentas de servicio → Generar nueva clave privada  
-   Guarda el archivo como `bridge/firebase-credentials.json`
+   Guarda el archivo como `firebase-credentials.json` dentro de `bridge/` y mantenlo fuera del repositorio.
 
 ## Ejecución
 
 ```bash
 # 1. Levantar broker MQTT
-docker-compose up -d
+docker compose -f ../docker-compose.yml up -d
 
 # 2. Instalar dependencias
 pip install -r requirements.txt
